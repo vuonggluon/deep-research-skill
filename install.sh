@@ -27,4 +27,17 @@ if [ -d "$HOME/.gemini/config" ] && [ ! -L "$GEMINI_SKILLS_DIR" ]; then
     echo "  ✓ Đã liên kết vào $GEMINI_SKILLS_DIR/$SKILL_NAME"
 fi
 
+# 3. Cài đặt subagents vào ~/.agents/agents
+AGENTS_DIR="$HOME/.agents/agents"
+if [ -d "$SCRIPT_DIR/agents" ]; then
+    mkdir -p "$AGENTS_DIR"
+    for agent_file in "$SCRIPT_DIR"/agents/*.md; do
+        [ -e "$agent_file" ] || continue
+        agent_name="$(basename "$agent_file")"
+        rm -f "$AGENTS_DIR/$agent_name"
+        ln -s "$agent_file" "$AGENTS_DIR/$agent_name"
+        echo "  ✓ Đã liên kết agent $agent_name vào $AGENTS_DIR/$agent_name"
+    done
+fi
+
 echo "==> Hoàn tất! Bạn có thể sử dụng skill '/deep-research' ngay bây giờ."
